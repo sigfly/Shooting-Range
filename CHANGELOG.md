@@ -4,6 +4,18 @@ All notable changes to RANGE / Studio are recorded here, newest first. See [PROJ
 
 Application version numbers refer to the standalone HTML release. Documentation-only revisions are recorded separately and do not necessarily change the application version.
 
+## [2.0.2] — 2026-12-15
+
+### Fixed
+- Outdoor weather challenge now produces more noticeable randomized virtual outcome variation driven by live game weather activity, addressing feedback from the 300 m mode.
+- Calm, indoor and challenge-disabled sessions remain unaffected.
+- Existing records remain stored; affected new sessions use a separate comparison key to avoid mixing different game rules.
+- Clarified that the mechanic is fictional and not a distance-dependent or directional ballistic model.
+
+### Testing
+- Deterministic helper checks passed for sheltered, disabled, calm, increasing activity and bounded variation.
+- Browser integration and visual testing have not been rerun for this patch.
+
 ## Documentation baseline — 2026-12-15
 
 ### Added
