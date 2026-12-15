@@ -4,6 +4,18 @@ All notable changes to RANGE / Studio are recorded here, newest first. See [PROJ
 
 Application version numbers refer to the standalone HTML release. Documentation-only revisions are recorded separately and do not necessarily change the application version.
 
+## [2.0.3] — 2026-12-15
+
+### Fixed
+- Three flag animations now share a prevailing visual pattern with local variation, avoiding frequent unrelated opposite motions.
+- Steady, variable and shifting modes retain distinct animation behavior; calm weather remains motionless.
+- No changes to virtual shot placement, scoring or record compatibility. This is an artistic weather animation, not a physical wind-field model.
+
+### Testing
+- Deterministic samples passed checks for animation bounds, zero intensity and predominant directional agreement in all three modes.
+- Verified that the virtual shot and weather-game variation functions are unchanged.
+- Browser visual testing not rerun.
+
 ## [2.0.2] — 2026-12-15
 
 ### Fixed

@@ -1,6 +1,6 @@
 # RANGE / Studio — Project
 
-**Current application release:** 2.0.2  
+**Current application release:** 2.0.3  
 **Repository:** [sigfly/Shooting-Range](https://github.com/sigfly/Shooting-Range)  
 **Primary deliverable:** [index.html](index.html)  
 **Release history:** [CHANGELOG.md](CHANGELOG.md)
@@ -18,7 +18,7 @@ A standalone, immersive sporting target-shooting browser game, originally commis
 | Sporting formats | Selection of standard sporting distances and disciplines inspired by ISSF and Norwegian DFS, plus extended recreational game distances. |
 | Equipment | Multiple generic sporting equipment and sight appearances; artistic representations rather than manufacturer-specific replicas. |
 | Game simulation | Animated sight movement, fictional pulse, breathing, tremor, fatigue and competition pressure; increased game tension near perfect series. |
-| Environment | Indoor and outdoor ranges; dynamic weather, independent animated flags, vegetation, lighting, rain, heat haze, temperature and ambient distractions. |
+| Environment | Indoor and outdoor ranges; dynamic weather, correlated flag animations with local variation, vegetation, lighting, rain, heat haze, temperature and ambient distractions. |
 | Weather challenge | Noticeable, bounded randomized game variation driven by live abstract weather activity; independent of real-world distances, wind direction and equipment ballistics. Disabled indoors or when the challenge is off. |
 | Audio | Procedurally synthesized reports, reverberation and environmental ambience; no external sound assets. |
 | Session modes | Practice, precision series, timed challenges and competition finals. |
@@ -70,5 +70,9 @@ Priorities below are proposed, not new commitments or features already implement
 8. Commit the changes together when possible; for larger work, submit a pull request for review.
 
 ## Current revision status
+
+Application v2.0.3 (2026-12-15): correlated the three flags visually using a shared animation pattern with local variations. Steady, variable and shifting modes retain distinct behavior. Deterministic animation sampling confirmed bounds, calm conditions and predominant directional agreement. Existing virtual shot and scoring logic are unchanged. Full browser visual testing was not rerun.
+
+Previous revision:
 
 Application v2.0.2 (2026-12-15): addressed a report that outdoor weather had little visible effect on virtual shot results at 300 m. Replaced the tiny static randomized effect with a more noticeable bounded game-only variation driven by live abstract weather activity. Existing weather-challenge records are preserved but new affected sessions use a separate comparison key. Deterministic helper checks passed for calm, sheltered, disabled, stronger activity and bounded variation. Full browser integration testing remains outstanding. No real-world trajectory or compensation model was introduced.
