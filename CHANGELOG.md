@@ -4,6 +4,23 @@ All notable changes to RANGE / Studio are recorded here, newest first. See [PROJ
 
 Application version numbers refer to the standalone HTML release. Documentation-only revisions are recorded separately and do not necessarily change the application version.
 
+## [2.1.0] — 2026-12-17
+
+### Added
+- Lerdue games: skeet, Olympic trap and jegertrap; orange flying discs, distinct screen patterns, hit/miss scoring and a default 25-target series.
+- Viltmål games: 10 m and 50 m running paper targets, plus a separate Norwegian running-elk theme with no official distance claimed. Alternating target movement and game ring scoring.
+- Moving modes share the original session controls and atmosphere but use direct mouse/touch target tapping, rather than simulated weapon or sight mechanics. Uncollected targets and outside clicks score zero. Added target-based scorecard, progress, log, separate records and CSV support.
+- Research references from the Norwegian Shooting Federation and Norwegian Association of Hunters and Anglers; distinguish sporting formats from invented gameplay.
+
+### Fixed
+- Telescopic crosshair, duplex and fine optical options now have actual visual scene and target enlargement; choose 1.5×, 2× or 2.5×. The existing normalized stationary-target scoring remains unchanged.
+- Optical-view records are separated by magnification; old records remain stored. Non-optical record keys are unchanged.
+
+### Testing and limitations
+- Node.js execution with mocked DOM and Canvas APIs passed optical size ratios, all three optical options, record separation, stationary five-shot completion, all six moving modes' direct-hit, outside-miss, expiry, pause/resume, completion, inspection and reset, and 70-target unlimited practice. Returning to the stationary modes and record storage calls also passed.
+- Chromium live-browser launch failed because the executable was unavailable. Visual layout, real touch handling, local-file persistence and sound need browser verification.
+- Moving modes are original arcade adaptations, not faithful range layouts, measured motion or official competition simulations. Mouse or touch is required for moving modes; stationary keyboard controls are unchanged.
+
 ## [2.0.3] — 2026-12-15
 
 ### Fixed

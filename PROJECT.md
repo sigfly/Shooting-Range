@@ -1,6 +1,6 @@
 # RANGE / Studio — Project
 
-**Current application release:** 2.0.3  
+**Current application release:** 2.1.0  
 **Repository:** [sigfly/Shooting-Range](https://github.com/sigfly/Shooting-Range)  
 **Primary deliverable:** [index.html](index.html)  
 **Release history:** [CHANGELOG.md](CHANGELOG.md)
@@ -16,6 +16,8 @@ A standalone, immersive sporting target-shooting browser game, originally commis
 | Packaging | One self-contained HTML file named `index.html`; offline operation; no installation or external runtime dependencies. |
 | Platforms | Modern desktop browsers and touch devices; mouse, keyboard and touch input. |
 | Sporting formats | Selection of standard sporting distances and disciplines inspired by ISSF and Norwegian DFS, plus extended recreational game distances. |
+| Moving targets | Lerdue: skeet, Olympic trap and jegertrap. Viltmål: 10 m, 50 m (villsvin theme), and Norwegian running-elk theme. Standalone direct-click/tap arcade modes with original animations, geometric paper targets, clay hit/miss or whole-ring game scoring, and automatic missed opportunities. |
+| Optical view | Telescopic crosshair, duplex and fine optical sights now offer 1.5×, 2× and 2.5× visual scene magnification in stationary modes. Decorative zoom is not calibrated to real optics; historical records remain separate from zoomed sessions. |
 | Equipment | Multiple generic sporting equipment and sight appearances; artistic representations rather than manufacturer-specific replicas. |
 | Game simulation | Animated sight movement, fictional pulse, breathing, tremor, fatigue and competition pressure; increased game tension near perfect series. |
 | Environment | Indoor and outdoor ranges; dynamic weather, correlated flag animations with local variation, vegetation, lighting, rain, heat haze, temperature and ambient distractions. |
@@ -41,7 +43,8 @@ The initial brief and subsequent feedback established these requirements. Featur
 
 ## Known limitations and open verification
 
-- Physics, physiological values, equipment behavior and weather effects are game approximations, not calibrated models.
+- Physics, physiological values, equipment behavior, optical views and weather effects are game approximations, not calibrated models.
+- The moving-target additions are independent arcade games with direct target input, not weapon handling or moving-target live-fire training. Their sizes, paths, opportunity windows and abbreviated scoring do not reproduce official rules. The running elk theme has no assigned official distance. Moving games currently require mouse/touch; keyboard-only input is not implemented for them.
 - Graphics and audio are procedural, not photographic or recorded.
 - Previous Chromium checks were reported for initialization, scoring, completion, weather, indoor shelter, pause/resume, mobile layout and cursor behavior. This is historical test reporting, not a new test run.
 - Local-file navigation and persistent storage were not fully verified in the earlier test environment.
@@ -69,10 +72,22 @@ Priorities below are proposed, not new commitments or features already implement
 7. Keep the changelog newest-first and preserve historical entries. Use dates in YYYY-MM-DD format; avoid inventing dates or commit identifiers.
 8. Commit the changes together when possible; for larger work, submit a pull request for review.
 
+## Moving-discipline research (2026-12-17)
+
+- [NSF — Lerdue](https://www.skyting.no/lerdue/) identifies skeet and Olympic trap as clay disciplines.
+- [NSF — OL-trap](https://www.skyting.no/lerdue/ol-trap/) describes the 25-target series.
+- [NJFF — Jegertrap](https://www.njff.no/nordland/andoy/jaktskyting/leirdueskyting) describes Norwegian hunter-trap competitions.
+- [NSF — Viltmålregler 2026](https://www.skyting.no/wp-content/uploads/2026/02/viltmal-2026-v2.pdf) lists 10 m and 50 m running-target events, including mixed variants.
+- [NJFF — Eid Jaktskyting](https://www.njff.no/sogn-og-fjordane/eid/jaktskyting) describes the Norwegian running-elk paper target range.
+
+These references inform names and broad sporting categories, not the fictional screen animations or scoring mechanics.
+
 ## Current revision status
 
-Application v2.0.3 (2026-12-15): correlated the three flags visually using a shared animation pattern with local variations. Steady, variable and shifting modes retain distinct behavior. Deterministic animation sampling confirmed bounds, calm conditions and predominant directional agreement. Existing virtual shot and scoring logic are unchanged. Full browser visual testing was not rerun.
+Application v2.1.0 (2026-12-17): six new moving-target game choices, discipline-sensitive controls/scorecards and 25-target clay default; selectable visual zoom for three optical sight appearances. Moving challenges have independent scores and records; stationary non-optical scores remain compatible, optical scores are grouped by zoom. A Node.js DOM/canvas mock harness passed all three optical variants, the exact rendered-radius zoom ratios, separate record keys, stationary five-shot completion, each moving game's hit/miss/timeout, pause, inspection, completion, reset, unlimited practice, record storage and return to stationary mode. JavaScript was executed without runtime errors in the harness. Real Chromium launch was attempted but the browser executable was unavailable; actual rendering, touch interaction, local-file persistence and audio have not been validated in a live browser. 
 
 Previous revision:
+
+Application v2.0.3 (2026-12-15): correlated the three flags visually using a shared animation pattern with local variations. Steady, variable and shifting modes retain distinct behavior. Deterministic animation sampling confirmed bounds, calm conditions and predominant directional agreement. Existing virtual shot and scoring logic are unchanged. Full browser visual testing was not rerun.
 
 Application v2.0.2 (2026-12-15): addressed a report that outdoor weather had little visible effect on virtual shot results at 300 m. Replaced the tiny static randomized effect with a more noticeable bounded game-only variation driven by live abstract weather activity. Existing weather-challenge records are preserved but new affected sessions use a separate comparison key. Deterministic helper checks passed for calm, sheltered, disabled, stronger activity and bounded variation. Full browser integration testing remains outstanding. No real-world trajectory or compensation model was introduced.
