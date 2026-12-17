@@ -4,6 +4,21 @@ All notable changes to RANGE / Studio are recorded here, newest first. See [PROJ
 
 Application version numbers refer to the standalone HTML release. Documentation-only revisions are recorded separately and do not necessarily change the application version.
 
+## [2.1.1] — 2026-12-17
+
+### Fixed
+- Optical magnification now appears only inside the circular lens, centered on the animated sight; the surrounding scene and target areas outside the lens remain at normal scale. The lens frame is slightly larger for visibility.
+- Reticle appearance remains independent of zoom; the underlying stationary game coordinates, normalized scoring and weather-game variation are unchanged.
+- All six moving-target games now have a separate, smoothly animated abstract marker and an explicit Fire action. The marker is controlled by mouse movement, touch dragging or arrow keys; mouse click, Space and Fire activate an attempt. The native canvas cursor remains hidden.
+
+### Compatibility
+- Separate comparison keys for the revised optical and moving-marker modes preserve historical results without mixing different game interfaces. Stationary non-optical record keys remain unchanged.
+- Moving target sizes, paths, timing and scoring remain fictional game elements; no weapon-specific moving-target model or ballistic calculation was added.
+
+### Testing
+- Node.js DOM/Canvas mock checks passed all three optics at all three zoom levels, clipping before scaling, lens center movement, unchanged base geometry, balanced canvas state, stationary completion, and all six moving modes' separate marker, input handlers, Fire, miss, timeout, pause, completion and reset. Record storage calls and stationary-mode restoration also passed.
+- Live browser appearance, actual touch and keyboard device interaction, local-file persistence and audio were not verified because the workspace lacks a usable Chromium executable.
+
 ## [2.1.0] — 2026-12-17
 
 ### Added
